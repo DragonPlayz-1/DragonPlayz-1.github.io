@@ -30,6 +30,7 @@ body {
   overflow-x: clip;
   overscroll-behavior-x: none;
   min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Custom precision dual cursor (desktop fine pointer only) */
@@ -339,6 +340,8 @@ body.is-touch .cursor-ring {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 
 .line-mask-inner {

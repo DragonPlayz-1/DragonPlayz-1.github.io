@@ -22,7 +22,11 @@ export function initShader() {
   `;
 
   const fsSource = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
     precision mediump float;
+    #endif
     uniform float u_time;
     uniform vec2 u_resolution;
     uniform vec2 u_mouse;
@@ -31,59 +35,49 @@ export function initShader() {
     uniform vec2 u_ripplePos;
     uniform float u_mode;
 
-    vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-    vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-    vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
+    // Mobile fp16-safe 2D value noise (avoids mod289/permute >65504 overflow on mobile GPUs)
+    float hash21(vec2 p) {
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 19.19);
+      return fract((p3.x + p3.y) * p3.z);
+    }
 
-    float snoise(vec2 v) {
-      const vec4 C = vec4(
-        0.211324865405187,
-        0.366025403784439,
-       -0.577350269189626,
-        0.024390243902439
-      );
-      vec2 i = floor(v + dot(v, C.yy));
-      vec2 x0 = v - i + dot(i, C.xx);
-      vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-      vec4 x12 = x0.xyxy + C.xxzz;
-      x12.xy -= i1;
-      i = mod289(i);
-      vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
-      vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
-      m = m * m;
-      m = m * m;
-      vec3 x = 2.0 * fract(p * C.www) - 1.0;
-      vec3 h = abs(x) - 0.5;
-      vec3 ox = floor(x + 0.5);
-      vec3 a0 = x - ox;
-      m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
-      vec3 g;
-      g.x = a0.x * x0.x + h.x * x0.y;
-      g.yz = a0.yz * x12.xz + h.yz * x12.yw;
-      return 130.0 * dot(m, g);
+    float vnoise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+      float a = hash21(i);
+      float b = hash21(i + vec2(1.0, 0.0));
+      float c = hash21(i + vec2(0.0, 1.0));
+      float d = hash21(i + vec2(1.0, 1.0));
+      return mix(mix(a, b, u.x), mix(c, d, u.x), u.y) * 2.0 - 1.0;
     }
 
     void main() {
       vec2 res = max(u_resolution, vec2(1.0));
       float minDim = min(res.x, res.y);
-      vec2 uv = (gl_FragCoord.xy - 0.5 * res) / minDim;
+      float diagDim = mix(minDim, max(res.x, res.y), 0.35);
+      vec2 uv = (gl_FragCoord.xy - 0.5 * res) / diagDim;
       vec2 normMouse = u_mouse / res;
-      vec2 rippleUv = (u_ripplePos - 0.5 * res) / minDim;
 
       float t = u_time;
       float scrollShift = u_scroll * 0.55;
 
-      // Damped click/tap ripple distortion
-      float rDist = length(uv - rippleUv);
-      float wave = sin(rDist * 18.0 - (1.0 - u_ripple) * 14.0) * exp(-rDist * 3.2) * u_ripple;
-      uv += normalize(uv - rippleUv + 0.0001) * wave * 0.045;
+      // Smooth expanding circular click/tap ripple ring
+      vec2 rVec = (gl_FragCoord.xy - u_ripplePos) / minDim;
+      float rDist = length(rVec);
+      vec2 rDir = rDist > 0.0005 ? (rVec / rDist) : vec2(0.0);
+      float ringRadius = (1.0 - u_ripple) * 0.72;
+      float ringBand = exp(-pow((rDist - ringRadius) * 5.2, 2.0));
+      float wave = sin((rDist - ringRadius) * 10.0) * ringBand * u_ripple;
+      uv += rDir * wave * 0.04;
 
       // Multi-octave flowing silk wave distortion (scales dynamically in Kinetic mode)
       float warpAmp = mix(0.74, 1.12, u_mode);
-      float n1 = snoise(uv * 1.45 + vec2(t * 0.4, -t * 0.26 + scrollShift * 0.42));
-      float n2 = snoise(uv * 2.65 - vec2(t * 0.22, t * 0.44) + vec2(n1 * warpAmp, -n1 * (warpAmp * 0.82)));
+      float n1 = vnoise(uv * 1.65 + vec2(t * 0.42, -t * 0.28 + scrollShift * 0.42));
+      float n2 = vnoise(uv * 2.95 - vec2(t * 0.24, t * 0.46) + vec2(n1 * warpAmp, -n1 * (warpAmp * 0.82)));
       float silk = sin((uv.x * 2.15 + uv.y * 1.35 + n2 * mix(1.3, 1.75, u_mode) + t * 0.7) * 3.14159) * 0.5 + 0.5;
-      silk = pow(silk, mix(2.15, 1.45, u_mode));
+      silk = pow(max(silk, 0.0001), mix(2.15, 1.45, u_mode));
 
       vec3 obsidian = vec3(0.031, 0.035, 0.051);
       vec3 cobalt   = vec3(0.085, 0.210, 0.560);
@@ -93,14 +87,14 @@ export function initShader() {
       vec2 mouseOffset = (normMouse - 0.5) * mix(0.44, 0.72, u_mode);
       vec2 kineticOrbit = vec2(sin(t * 1.15), cos(t * 0.9)) * (0.14 * u_mode);
 
-      float dOrange = length(uv - vec2(-0.46, 0.26 - scrollShift * 0.28) - mouseOffset * 0.35 - kineticOrbit);
-      float glowOrange = smoothstep(1.08, 0.08, dOrange) * (0.34 + u_mode * 0.16);
+      float dOrange = length(uv - vec2(-0.42, 0.28 - scrollShift * 0.28) - mouseOffset * 0.35 - kineticOrbit);
+      float glowOrange = smoothstep(1.18, 0.08, dOrange) * (0.34 + u_mode * 0.16);
 
-      float dCyan = length(uv - vec2(0.54, -0.22 + scrollShift * 0.26) + mouseOffset * 0.30 + kineticOrbit * 0.85);
-      float glowCyan = smoothstep(1.04, 0.06, dCyan) * (0.31 + u_mode * 0.16);
+      float dCyan = length(uv - vec2(0.48, -0.24 + scrollShift * 0.26) + mouseOffset * 0.30 + kineticOrbit * 0.85);
+      float glowCyan = smoothstep(1.14, 0.06, dCyan) * (0.31 + u_mode * 0.16);
 
-      float dCobalt = length(uv - vec2(0.02, -0.42) - mouseOffset * 0.18 + vec2(-kineticOrbit.y, kineticOrbit.x) * 0.6);
-      float glowCobalt = smoothstep(1.25, 0.15, dCobalt) * (0.28 + u_mode * 0.08);
+      float dCobalt = length(uv - vec2(0.02, -0.40) - mouseOffset * 0.18 + vec2(-kineticOrbit.y, kineticOrbit.x) * 0.6);
+      float glowCobalt = smoothstep(1.32, 0.15, dCobalt) * (0.28 + u_mode * 0.08);
 
       vec3 crest = mix(orange * 0.76, cyan * 0.82, smoothstep(-0.55, 0.55, uv.x + n1 * 0.35));
 
@@ -110,7 +104,7 @@ export function initShader() {
       col += cyan   * glowCyan   * (0.55 + (1.0 - silk) * 0.55);
       col += crest  * (silk * (mix(0.14, 0.30, u_mode) + abs(wave) * 0.25));
 
-      float vignette = smoothstep(1.58, 0.26, length(uv));
+      float vignette = smoothstep(1.65, 0.26, length(uv));
       col *= mix(0.68, 1.0, vignette);
 
       gl_FragColor = vec4(col, 1.0);
@@ -176,7 +170,7 @@ export function initShader() {
   let rafId = null;
 
   function resize() {
-    const scale = window.innerWidth <= 768 ? 0.55 : 0.72;
+    const scale = window.innerWidth <= 768 ? 0.65 : 0.75;
     const w = Math.max(1, Math.floor(window.innerWidth * scale));
     const h = Math.max(1, Math.floor(window.innerHeight * scale));
     if (canvas.width !== w || canvas.height !== h) {
@@ -191,6 +185,9 @@ export function initShader() {
   }
 
   window.addEventListener('resize', resize, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', resize, { passive: true });
+  }
   window.addEventListener('scroll', updateScroll, { passive: true });
   window.addEventListener('pointermove', (e) => {
     targetMouseX = e.clientX / Math.max(1, window.innerWidth);

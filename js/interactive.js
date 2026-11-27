@@ -463,17 +463,17 @@ function initMobileDrawer() {
 
   const links = Array.from(drawer.querySelectorAll('a'));
 
-  function setOpen(open) {
+  function setOpen(open, restoreFocus = true) {
     drawer.classList.toggle('is-open', open);
     drawer.setAttribute('aria-hidden', String(!open));
     toggle.setAttribute('aria-expanded', String(open));
     if (open && closeBtn) closeBtn.focus();
-    if (!open) toggle.focus();
+    if (!open && restoreFocus) toggle.focus({ preventScroll: true });
   }
 
   toggle.addEventListener('click', () => setOpen(true));
   if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
-  links.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  links.forEach((link) => link.addEventListener('click', () => setOpen(false, false)));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
   });
