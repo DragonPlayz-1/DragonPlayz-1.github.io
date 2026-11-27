@@ -1,1229 +1,841 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ishaan Gupta - Portfolio</title>
-    <style>
-        @font-face {
-            font-family: 'FKGroteskNeue';
-            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'FKGroteskNeue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0a0a;
-            color: white;
-            overflow-x: hidden;
-            cursor: none;
-        }
-
-        /* Show default cursor on touch devices */
-        body.is-touch * {
-            cursor: auto !important;
-        }
-
-        body.is-touch {
-            cursor: auto !important;
-        }
-
-        /* Cursor Dot - Simple and Subtle */
-        .cursor-dot {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 20px;
-            height: 20px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(147, 51, 234, 0.3) 50%, transparent 100%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10000;
-            transform: translate(-50%, -50%);
-            transition: none;
-        }
-
-        /* Animated Gradient Background */
-        .animated-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            background: linear-gradient(135deg, #6B21A8, #1E40AF, #0891B2, #DB2777, #6B21A8);
-            background-size: 400% 400%;
-            animation: gradientAnimation 30s ease infinite;
-        }
-
-        @keyframes gradientAnimation {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* Floating Blobs */
-        .blob {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.5;
-            z-index: -1;
-            animation: blobFloat 20s ease-in-out infinite;
-        }
-
-        .blob1 {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(147, 51, 234, 0.6) 0%, transparent 70%);
-            top: -10%;
-            left: -10%;
-            animation-delay: 0s;
-        }
-
-        .blob2 {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, transparent 70%);
-            top: 40%;
-            right: -5%;
-            animation-delay: 10s;
-        }
-
-        .blob3 {
-            width: 450px;
-            height: 450px;
-            background: radial-gradient(circle, rgba(219, 39, 119, 0.6) 0%, transparent 70%);
-            bottom: -10%;
-            left: 20%;
-            animation-delay: 5s;
-        }
-
-        @keyframes blobFloat {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(30px, -50px) rotate(120deg); }
-            66% { transform: translate(-20px, 20px) rotate(240deg); }
-        }
-
-        /* Navigation */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            backdrop-filter: blur(16px) saturate(180%);
-            background: rgba(17, 25, 40, 0.75);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.125);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.9);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #9333ea, #3b82f6);
-            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .nav-links a:hover {
-            text-shadow: 0 0 10px rgba(147, 51, 234, 0.5);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background: white;
-            border-radius: 3px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(7px, 7px);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-        }
-
-        /* Glass Card */
-        .glass-card {
-            backdrop-filter: blur(16px) saturate(180%);
-            background: rgba(17, 25, 40, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.125);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            border-radius: 20px;
-            padding: 2.5rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: linear-gradient(45deg, 
-                #9333ea 0%, 
-                #3b82f6 25%, 
-                #06b6d4 50%, 
-                #3b82f6 75%, 
-                #9333ea 100%);
-            background-size: 300% 300%;
-            border-radius: 20px;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            animation: borderRotate 3s linear infinite;
-        }
-
-        @keyframes borderRotate {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .glass-card:hover::before {
-            opacity: 1;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 
-                0 0 20px rgba(147, 51, 234, 0.4),
-                0 0 40px rgba(59, 130, 246, 0.3),
-                0 0 60px rgba(6, 182, 212, 0.2);
-        }
-
-        /* Sections */
-        section {
-            min-height: 100vh;
-            padding: 6rem 2rem;
-            position: relative;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* Hero Section */
-        #hero {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 800px;
-        }
-
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            margin: 0 auto 2rem;
-            border: 4px solid rgba(147, 51, 234, 0.5);
-            box-shadow: 0 0 40px rgba(147, 51, 234, 0.4);
-            overflow: hidden;
-        }
-
-        .profile-pic img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-        }
-
-        .hero-subtitle {
-            font-size: 1.5rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 0.5rem;
-        }
-
-        .hero-tagline {
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.6;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-        }
-
-        .scroll-indicator svg {
-            width: 30px;
-            height: 30px;
-            stroke: white;
-            opacity: 0.7;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(-10px); }
-        }
-
-        /* Section Title */
-        .section-title {
-            font-size: 3rem;
-            font-weight: 700;
-            text-align: center;
-            background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 3rem;
-        }
-
-        /* About Section */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .about-text h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .about-text p {
-            color: rgba(255, 255, 255, 0.85);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        .skill-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .skill-badge {
-            background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(59, 130, 246, 0.3));
-            border: 1px solid rgba(147, 51, 234, 0.5);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .skill-badge:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 20px rgba(147, 51, 234, 0.4);
-        }
-
-        /* Projects Section */
-        .project-featured {
-            margin-bottom: 2rem;
-        }
-
-        .featured-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #9333ea, #3b82f6);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .project-title {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-description {
-            color: rgba(255, 255, 255, 0.85);
-            line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-
-        .project-features {
-            list-style: none;
-            margin: 1.5rem 0;
-        }
-
-        .project-features li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        .project-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: #10b981;
-            font-weight: bold;
-        }
-
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .tech-tag {
-            background: rgba(59, 130, 246, 0.2);
-            border: 1px solid rgba(59, 130, 246, 0.4);
-            padding: 0.4rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.85rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1.5rem;
-            background: linear-gradient(135deg, #9333ea, #3b82f6);
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: 600;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 20px rgba(147, 51, 234, 0.4);
-            margin-top: 1rem;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 
-                0 0 15px rgba(147, 51, 234, 0.5),
-                0 0 30px rgba(59, 130, 246, 0.3);
-            text-shadow: 0 0 10px rgba(147, 51, 234, 0.5);
-        }
-
-        .btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            backdrop-filter: blur(16px) saturate(180%);
-            background: rgba(17, 25, 40, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.125);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            border-radius: 20px;
-            padding: 2rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: linear-gradient(45deg, 
-                #9333ea 0%, 
-                #3b82f6 25%, 
-                #06b6d4 50%, 
-                #3b82f6 75%, 
-                #9333ea 100%);
-            background-size: 300% 300%;
-            border-radius: 20px;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            animation: borderRotate 3s linear infinite;
-        }
-
-        .project-card:hover::before {
-            opacity: 1;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 
-                0 0 20px rgba(147, 51, 234, 0.4),
-                0 0 40px rgba(59, 130, 246, 0.3),
-                0 0 60px rgba(6, 182, 212, 0.2);
-        }
-
-        .project-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-card p {
-            color: rgba(255, 255, 255, 0.85);
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-        /* Skills Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-card {
-            backdrop-filter: blur(16px) saturate(180%);
-            background: rgba(17, 25, 40, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.125);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            border-radius: 20px;
-            padding: 2rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: linear-gradient(45deg, 
-                #9333ea 0%, 
-                #3b82f6 25%, 
-                #06b6d4 50%, 
-                #3b82f6 75%, 
-                #9333ea 100%);
-            background-size: 300% 300%;
-            border-radius: 20px;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            animation: borderRotate 3s linear infinite;
-        }
-
-        .skill-card:hover::before {
-            opacity: 1;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 
-                0 0 20px rgba(147, 51, 234, 0.4),
-                0 0 40px rgba(59, 130, 246, 0.3),
-                0 0 60px rgba(6, 182, 212, 0.2);
-        }
-
-        .skill-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-card h3 span {
-            font-size: 1.8rem;
-        }
-
-        .skill-list {
-            list-style: none;
-        }
-
-        .skill-list li {
-            padding: 0.5rem 0;
-            color: rgba(255, 255, 255, 0.85);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-list li::before {
-            content: attr(data-icon);
-            font-size: 1.2rem;
-        }
-
-        /* Interests Section */
-        .interests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .interest-card {
-            backdrop-filter: blur(16px) saturate(180%);
-            background: rgba(17, 25, 40, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.125);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            border-radius: 20px;
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-
-        .interest-card::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: linear-gradient(45deg, 
-                #9333ea 0%, 
-                #3b82f6 25%, 
-                #06b6d4 50%, 
-                #3b82f6 75%, 
-                #9333ea 100%);
-            background-size: 300% 300%;
-            border-radius: 20px;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            animation: borderRotate 3s linear infinite;
-        }
-
-        .interest-card:hover::before {
-            opacity: 1;
-        }
-
-        .interest-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 
-                0 0 20px rgba(147, 51, 234, 0.4),
-                0 0 40px rgba(59, 130, 246, 0.3),
-                0 0 60px rgba(6, 182, 212, 0.2);
-        }
-
-        .interest-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .interest-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .interest-card p {
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.6;
-        }
-
-        /* Contact Section */
-        .contact-content {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .contact-info {
-            margin-bottom: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.1rem;
-        }
-
-        .contact-item svg {
-            width: 24px;
-            height: 24px;
-            min-width: 24px;
-        }
-
-        .contact-item a {
-            color: rgba(255, 255, 255, 0.9);
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .contact-item a:hover {
-            color: #a78bfa;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 2rem;
-        }
-
-        .social-link {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            backdrop-filter: blur(16px) saturate(180%);
-            background: rgba(17, 25, 40, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.125);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            color: white;
-            text-decoration: none;
-        }
-
-        .social-link:hover {
-            transform: translateY(-5px);
-            background: rgba(147, 51, 234, 0.3);
-            box-shadow: 0 8px 30px rgba(147, 51, 234, 0.4);
-        }
-
-        .social-link svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        /* Scroll Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                flex-direction: column;
-                backdrop-filter: blur(16px) saturate(180%);
-                background: rgba(17, 25, 40, 0.95);
-                padding: 2rem;
-                gap: 1.5rem;
-                transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                border-bottom: 1px solid rgba(255, 255, 255, 0.125);
-            }
-
-            .nav-links.active {
-                left: 0;
-            }
-
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1.2rem;
-            }
-
-            .hero-tagline {
-                font-size: 1rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .glass-card {
-                padding: 1.5rem;
-            }
-
-            section {
-                padding: 5rem 1rem;
-            }
-
-            .profile-pic {
-                width: 120px;
-                height: 120px;
-            }
-
-            .projects-grid,
-            .skills-grid,
-            .interests-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 2rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-            }
-
-            .project-title {
-                font-size: 1.5rem;
-            }
-        }
-
-        /* Reduce motion for accessibility */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ishaan Gupta · Portfolio</title>
+  <meta name="description" content="Ishaan Gupta — Class 10 student at Don Bosco School. Linux systems, Wayland desktop customization (Orbit Desktop), and open-source full-stack engineering (Alpha Terminal).">
+  <meta name="theme-color" content="#08090d">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
 </head>
 <body>
-    <!-- Custom Cursor Elements -->
-    <div class="cursor-dot"></div>
+  <a class="skip-link" href="#hero">Skip to main content</a>
 
-    <!-- Animated Background -->
-    <div class="animated-background"></div>
-    <div class="blob blob1"></div>
-    <div class="blob blob2"></div>
-    <div class="blob blob3"></div>
+  <!-- Top Scroll Progress Line -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">Ishaan Gupta</div>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#interests">Interests</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
+  <!-- Precision Dual Cursor (desktop fine pointer only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Live WebGL Silk Mesh Gradient Stage -->
+  <div class="webgl-stage" aria-hidden="true">
+    <canvas id="webgl-gradient"></canvas>
+  </div>
+  <div class="arch-grid-overlay" aria-hidden="true"></div>
+  <div class="stage-vignette" aria-hidden="true"></div>
+
+  <!-- Screen 1 Chrome: Floating Pill Navigation -->
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="nav-island brand-pill" href="#hero" aria-label="Ishaan Gupta Home">
+        <img
+          class="brand-avatar"
+          src="assets/ishaan.jpg"
+          alt="Ishaan Gupta"
+          width="28"
+          height="28"
+          onerror="this.onerror=null;this.src='https://media.licdn.com/dms/image/v2/D5603AQHu0L47Tkb8TA/profile-displayphoto-scale_200_200/B56Zm4RMlKG0AY-/0/1759733142072?e=2147483647&v=beta&t=MyCaU0ceMDvCbCxg8KhTcHsHrksYJlX_cTBwHm8kxoI';"
+        >
+        <span class="brand-name">Ishaan Gupta</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-role">Class 10</span>
+      </a>
+
+      <nav class="nav-island nav-links-island" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a class="nav-link is-active" data-section="hero" href="#hero">Home</a></li>
+          <li><a class="nav-link" data-section="alpha-terminal" href="#alpha-terminal">Alpha Terminal</a></li>
+          <li><a class="nav-link" data-section="orbit-systems" href="#orbit-systems">Orbit &amp; Systems</a></li>
+          <li><a class="nav-link" data-section="about" href="#about">About</a></li>
+          <li><a class="nav-link" data-section="craft" href="#craft">Terminal</a></li>
+          <li><a class="nav-link" data-section="contact" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-island nav-actions">
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open command palette">
+          <span class="cmd-label">Search</span>
+          <span class="cmd-kbd">Ctrl K</span>
+        </button>
+        <a
+          class="nav-icon-btn"
+          href="https://github.com/DragonPlayz-1"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+          title="GitHub"
+        >
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        <a
+          class="nav-icon-btn"
+          href="https://www.linkedin.com/in/ishaan-gupta-dbs/?originalSubdomain=in"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+          title="LinkedIn"
+        >
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="mobile-drawer-close" id="mobile-drawer-close" type="button" aria-label="Close navigation menu">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+    <ul class="mobile-drawer-links">
+      <li><a href="#hero"><span>Home</span><span>→</span></a></li>
+      <li><a href="#alpha-terminal"><span>Alpha Terminal</span><span>→</span></a></li>
+      <li><a href="#orbit-systems"><span>Orbit &amp; Systems</span><span>→</span></a></li>
+      <li><a href="#about"><span>About &amp; Stack</span><span>→</span></a></li>
+      <li><a href="#craft"><span>Terminal &amp; Interests</span><span>→</span></a></li>
+      <li><a href="#contact"><span>Contact</span><span>→</span></a></li>
+    </ul>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+      <button class="btn-ghost" id="mobile-cmd-trigger" type="button">Quick Jump</button>
+      <a class="btn-primary" href="https://www.linkedin.com/in/ishaan-gupta-dbs/?originalSubdomain=in" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <!-- Right-Edge Section Telemetry Rail -->
+  <aside class="telemetry-rail" aria-label="Section progress">
+    <span class="rail-label">SCROLL</span>
+    <nav class="rail-dots" aria-label="Section indicators">
+      <a class="rail-dot is-active" data-section="hero" href="#hero" aria-label="Hero"></a>
+      <a class="rail-dot" data-section="alpha-terminal" href="#alpha-terminal" aria-label="Alpha Terminal"></a>
+      <a class="rail-dot" data-section="orbit-systems" href="#orbit-systems" aria-label="Orbit and Systems"></a>
+      <a class="rail-dot" data-section="about" href="#about" aria-label="About"></a>
+      <a class="rail-dot" data-section="craft" href="#craft" aria-label="Interactive Terminal"></a>
+      <a class="rail-dot" data-section="contact" href="#contact" aria-label="Contact"></a>
     </nav>
+    <span class="rail-label" id="rail-pct">00%</span>
+  </aside>
 
-    <!-- Hero Section -->
-    <section id="hero">
-        <div class="hero-content glass-card">
-            <div class="profile-pic">
-                <img src="https://media.licdn.com/dms/image/v2/D5603AQHu0L47Tkb8TA/profile-displayphoto-scale_200_200/B56Zm4RMlKG0AY-/0/1759733142072?e=2147483647&amp;v=beta&amp;t=MyCaU0ceMDvCbCxg8KhTcHsHrksYJlX_cTBwHm8kxoI" alt="Ishaan Gupta">
+  <main class="page-shell">
+    <!-- ================================================================
+         SCREEN 1: Architectural Hero Stage
+         ================================================================ -->
+    <section class="section hero-section" id="hero">
+      <div class="container">
+        <div class="hero-frame">
+          <div class="hero-topbar">
+            <div class="status-cluster">
+              <span class="status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Class 10 · Don Bosco School</span>
+              </span>
+              <span class="status-pill">CachyOS · Hyprland</span>
             </div>
-            <h1 class="hero-title">Hi, I'm Ishaan Gupta</h1>
-            <p class="hero-subtitle">Class 9 Student | Don Bosco School</p>
-            <p class="hero-tagline">Linux Enthusiast | Developer | Student<br>Exploring Linux system administration, desktop customization, and programming</p>
-        </div>
-        <div class="scroll-indicator">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-            </svg>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title fade-in">About Me</h2>
-            <div class="glass-card fade-in">
-                <div class="about-grid">
-                    <div class="about-text">
-                        <h3>Education</h3>
-                        <p><strong>Class 9</strong><br>Don Bosco School<br>Siliguri, West Bengal, India</p>
-                        <h3>Bio</h3>
-                        <p>A passionate Class 9 student exploring the world of Linux system administration, desktop customization, and programming. Currently using CachyOS Linux with Hyprland, building custom widgets, and preparing for academic olympiads.</p>
-                        <div class="skill-badges">
-                            <span class="skill-badge">CachyOS Linux</span>
-                            <span class="skill-badge">Hyprland</span>
-                            <span class="skill-badge">Python</span>
-                            <span class="skill-badge">JavaScript</span>
-                            <span class="skill-badge">Bash</span>
-                            <span class="skill-badge">CSS/SCSS</span>
-                        </div>
-                    </div>
-                    <div class="about-text">
-                        <h3>Interests</h3>
-                        <p>Passionate about Linux system administration, desktop customization, programming, and academic excellence. Actively preparing for olympiad competitions while exploring the technical depths of system optimization.</p>
-                        <h3 style="margin-top: 1.5rem;">Focus Areas</h3>
-                        <div class="skill-badges">
-                            <span class="skill-badge">Linux Administration</span>
-                            <span class="skill-badge">Widget Development</span>
-                            <span class="skill-badge">System Optimization</span>
-                            <span class="skill-badge">Academic Olympiads</span>
-                            <span class="skill-badge">Chess Strategy</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="status-cluster">
+              <button class="shader-mode-btn" id="shader-mode-btn" type="button" aria-pressed="false" title="Toggle WebGL shader dynamics">
+                <span data-shader-label>WebGL · Calm</span>
+              </button>
             </div>
-        </div>
-    </section>
+          </div>
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title fade-in">My Projects</h2>
-            
-            <!-- Featured Project -->
-            <div class="project-featured glass-card fade-in">
-                <span class="featured-badge">⭐ Featured Project</span>
-                <h3 class="project-title">Universal EWW Dashboard Widgets</h3>
-                <p class="project-description">A heavily customized EWW widget dashboard for Linux. Forked from adi1090x/widgets and completely redesigned with percentage-based positioning to work seamlessly on ANY screen resolution - from 1366×768 to 4K displays.</p>
-                
-                <ul class="project-features">
-                    <li>100% Universal Resolution with zero pixel values</li>
-                    <li>Glassmorphism UI with Nord color palette</li>
-                    <li>Custom Perplexity AI and Google quick-launch tiles</li>
-                    <li>Volume control and system monitoring</li>
-                    <li>Weather widget with Open-Meteo (no API key)</li>
-                    <li>Fixed GTK monitor detection error</li>
-                </ul>
-                
-                <div class="tech-tags">
-                    <span class="tech-tag">EWW</span>
-                    <span class="tech-tag">SCSS</span>
-                    <span class="tech-tag">Bash</span>
-                    <span class="tech-tag">Hyprland</span>
-                </div>
-                
-                <a href="https://github.com/DragonPlayz-1/widgets" target="_blank" class="btn">
-                    <svg fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    View on GitHub
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-headline">
+                <span class="line-mask"><span class="line-mask-inner" style="--line-delay: 40ms;">Building systems</span></span>
+                <span class="line-mask"><span class="line-mask-inner" style="--line-delay: 140ms;">that <span class="word-accent">feel alive.</span></span></span>
+              </h1>
+              <p class="hero-lead reveal">
+                I'm Ishaan Gupta, a Class 10 student exploring Linux system administration, Wayland desktop customization, and full-stack software engineering, building open-source tools from custom EWW desktop surfaces to paper-trading infrastructure.
+              </p>
+              <div class="hero-cta-row reveal" style="--reveal-delay: 80ms;">
+                <a class="btn-primary" href="#alpha-terminal">
+                  <span>Explore Selected Work</span>
+                  <span aria-hidden="true">↓</span>
                 </a>
+                <a class="btn-ghost" href="https://github.com/DragonPlayz-1" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn-ghost" href="https://www.linkedin.com/in/ishaan-gupta-dbs/?originalSubdomain=in" target="_blank" rel="noopener noreferrer">
+                  <span>LinkedIn</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
 
-            <!-- Other Projects -->
-            <div class="projects-grid">
-                <div class="project-card fade-in">
-                    <h3>Linux Customization Scripts</h3>
-                    <p>Automation scripts for system setup and customization</p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Bash</span>
-                        <span class="tech-tag">Python</span>
-                    </div>
+            <aside class="spotlight-card hero-profile-card tilt-frame reveal" style="--reveal-delay: 120ms;">
+              <div class="hero-portrait-row">
+                <div class="hero-portrait-wrap">
+                  <img
+                    src="assets/ishaan.jpg"
+                    alt="Ishaan Gupta portrait"
+                    width="78"
+                    height="78"
+                    fetchpriority="high"
+                    onerror="this.onerror=null;this.src='https://media.licdn.com/dms/image/v2/D5603AQHu0L47Tkb8TA/profile-displayphoto-scale_200_200/B56Zm4RMlKG0AY-/0/1759733142072?e=2147483647&v=beta&t=MyCaU0ceMDvCbCxg8KhTcHsHrksYJlX_cTBwHm8kxoI';"
+                  >
                 </div>
-                
-                <div class="project-card fade-in">
-                    <h3>Hyprland Configuration</h3>
-                    <p>Custom window manager config with optimized keybindings</p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Hyprland</span>
-                        <span class="tech-tag">Config</span>
-                    </div>
+                <div class="hero-identity">
+                  <h2>Ishaan Gupta</h2>
+                  <p>Linux Enthusiast · Developer · Student</p>
                 </div>
-                
-                <div class="project-card fade-in">
-                    <h3>Game Automation Tools</h3>
-                    <p>Lua scripts with GUI for game automation</p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Lua</span>
-                        <span class="tech-tag">Roblox</span>
-                    </div>
+              </div>
+
+              <div class="telemetry-rows">
+                <div class="telemetry-row">
+                  <span>ACADEMICS</span>
+                  <span>Class 10 · Don Bosco School</span>
                 </div>
-            </div>
+                <div class="telemetry-row">
+                  <span>ENVIRONMENT</span>
+                  <span>CachyOS · Hyprland · BTRFS</span>
+                </div>
+                <div class="telemetry-row">
+                  <span>CORE STACK</span>
+                  <span>TypeScript · Python · Bash · SCSS</span>
+                </div>
+                <div class="telemetry-row">
+                  <span>REPOSITORIES</span>
+                  <span>alpha-terminal · orbit-desktop</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="hero-quick-strip reveal" style="--reveal-delay: 160ms;">
+            <a class="quick-node" href="#alpha-terminal">
+              <span class="quick-node-label">Featured Build · TypeScript</span>
+              <span class="quick-node-title">Alpha Terminal</span>
+              <span class="quick-node-desc">Paper-trading terminal, analytics, trade journal &amp; perpetuals simulation.</span>
+            </a>
+            <a class="quick-node" href="#orbit-systems">
+              <span class="quick-node-label">Linux Surface · Python / EWW</span>
+              <span class="quick-node-title">Orbit Desktop</span>
+              <span class="quick-node-desc">Configurable EWW desktop surface and local customization studio.</span>
+            </a>
+            <a class="quick-node" href="#about">
+              <span class="quick-node-label">Profile · Class 10</span>
+              <span class="quick-node-title">Olympiads, Chess &amp; Systems</span>
+              <span class="quick-node-desc">Academic problem solving, system tuning, and clean interface craft.</span>
+            </a>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title fade-in">Skills &amp; Technologies</h2>
-            <div class="skills-grid">
-                <div class="skill-card fade-in">
-                    <h3><span>🐧</span> Linux</h3>
-                    <ul class="skill-list">
-                        <li data-icon="🐧">CachyOS Linux</li>
-                        <li data-icon="🪟">Hyprland</li>
-                        <li data-icon="💾">GRUB/BTRFS</li>
-                    </ul>
-                </div>
-                
-                <div class="skill-card fade-in">
-                    <h3><span>💻</span> Programming</h3>
-                    <ul class="skill-list">
-                        <li data-icon="📝">Bash Scripting</li>
-                        <li data-icon="🐍">Python</li>
-                        <li data-icon="⚡">JavaScript</li>
-                        <li data-icon="🎨">CSS/SCSS</li>
-                    </ul>
-                </div>
-                
-                <div class="skill-card fade-in">
-                    <h3><span>🎛️</span> Customization</h3>
-                    <ul class="skill-list">
-                        <li data-icon="🎛️">EWW Widgets</li>
-                        <li data-icon="🖌️">Desktop Themes</li>
-                        <li data-icon="⚙️">Hyprland Config</li>
-                    </ul>
-                </div>
-                
-                <div class="skill-card fade-in">
-                    <h3><span>🛠️</span> Tools</h3>
-                    <ul class="skill-list">
-                        <li data-icon="📦">Git &amp; GitHub</li>
-                        <li data-icon="💻">VS Code</li>
-                        <li data-icon="🖥️">Terminal</li>
-                    </ul>
-                </div>
+    <!-- ================================================================
+         SCREEN 2: Selected Work — Alpha Terminal Workbench
+         ================================================================ -->
+    <section class="section" id="alpha-terminal">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Selected Work · Full-Stack Engineering</span>
             </div>
+            <h2 class="section-title">Alpha <span class="accent">Terminal</span></h2>
+          </div>
+          <p class="section-subtitle">
+            An open-source paper-trading workspace combining interactive Lightweight Charts, server-validated order previews, portfolio analytics, and an integrated trade journal.
+          </p>
         </div>
+
+        <div class="workbench-grid">
+          <div class="spotlight-card workbench-info reveal">
+            <div class="project-badge-row">
+              <span class="badge-signal">Open Source · MIT</span>
+              <span class="badge-signal badge-cyan">TypeScript · Next.js · PostgreSQL</span>
+            </div>
+
+            <h3 class="project-lead-title">Practice the decision. Understand the execution.</h3>
+            <p class="project-lead-desc">
+              Built so every simulated trade is backed by real accounting invariants rather than client-side mocks. The browser submits order intent while server services and PostgreSQL validate balances, fee reservations, bracket exits, and liquidation rules.
+            </p>
+
+            <div class="view-tabs" role="tablist" aria-label="Alpha Terminal views">
+              <button class="view-tab-btn is-active" type="button" role="tab" aria-selected="true" data-alpha-view="terminal">
+                <span>Trading Terminal</span>
+                <span class="tab-meta">Candlesticks &amp; Order Preview</span>
+              </button>
+              <button class="view-tab-btn" type="button" role="tab" aria-selected="false" data-alpha-view="portfolio">
+                <span>Portfolio Analytics</span>
+                <span class="tab-meta">Equity, Drawdown &amp; CSV</span>
+              </button>
+              <button class="view-tab-btn" type="button" role="tab" aria-selected="false" data-alpha-view="futures">
+                <span>Futures Lab</span>
+                <span class="tab-meta">Isolated Perpetuals</span>
+              </button>
+              <button class="view-tab-btn" type="button" role="tab" aria-selected="false" data-alpha-view="dashboard">
+                <span>Account Overview</span>
+                <span class="tab-meta">Scoped Workspaces</span>
+              </button>
+              <button class="view-tab-btn" type="button" role="tab" aria-selected="false" data-alpha-view="journal">
+                <span>Trade Journal</span>
+                <span class="tab-meta">Reasoning &amp; Audit Trail</span>
+              </button>
+            </div>
+
+            <div class="tech-cluster" aria-label="Alpha Terminal technologies">
+              <span class="tech-pill">TypeScript</span>
+              <span class="tech-pill">Next.js</span>
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">Prisma</span>
+              <span class="tech-pill">Lightweight Charts</span>
+              <span class="tech-pill">Tailwind CSS</span>
+              <span class="tech-pill">Playwright</span>
+              <span class="tech-pill">Vitest</span>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; padding-top:0.25rem;">
+              <a class="btn-primary" href="https://github.com/DragonPlayz-1/alpha-terminal" target="_blank" rel="noopener noreferrer">
+                <span>View on GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="workbench-stage reveal" style="--reveal-delay: 80ms;">
+            <div class="spotlight-card device-frame tilt-frame">
+              <div class="device-chrome">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="chrome-url" id="alpha-preview-url">alpha-terminal / terminal</span>
+                <button class="zoom-btn" id="alpha-zoom-btn" type="button" aria-label="Inspect full screenshot">
+                  <span>Expand ⤢</span>
+                </button>
+              </div>
+
+              <div class="screenshot-viewport" id="alpha-viewport">
+                <div class="media-loader" id="alpha-loader" aria-hidden="true">
+                  <div class="spinner-ring"></div>
+                </div>
+                <img
+                  id="alpha-preview-img"
+                  src="assets/alpha/terminal.png"
+                  alt="Alpha Terminal live trading workspace with candlestick chart, watchlist, and server-validated order preview"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="carousel-controls" aria-label="Alpha Terminal slide controls">
+                <button class="carousel-arrow" id="alpha-prev-btn" type="button" aria-label="Previous Alpha Terminal view">←</button>
+                <div class="carousel-dots" role="group" aria-label="Slide indicators">
+                  <button class="carousel-dot is-active" type="button" data-alpha-dot="0" aria-label="View 1"></button>
+                  <button class="carousel-dot" type="button" data-alpha-dot="1" aria-label="View 2"></button>
+                  <button class="carousel-dot" type="button" data-alpha-dot="2" aria-label="View 3"></button>
+                  <button class="carousel-dot" type="button" data-alpha-dot="3" aria-label="View 4"></button>
+                  <button class="carousel-dot" type="button" data-alpha-dot="4" aria-label="View 5"></button>
+                </div>
+                <button class="carousel-arrow" id="alpha-next-btn" type="button" aria-label="Next Alpha Terminal view">→</button>
+              </div>
+
+              <div class="screenshot-caption-bar">
+                <p id="alpha-preview-caption">Interactive candlesticks with EMA overlays, six spot order types, bracket exits, and server-validated previews.</p>
+              </div>
+            </div>
+
+            <div class="metrics-strip">
+              <div class="spotlight-card metric-tile">
+                <div class="metric-label">EXECUTION MODEL</div>
+                <div class="metric-value">Server-Validated</div>
+                <div class="metric-sub">PostgreSQL &amp; Prisma ledger</div>
+              </div>
+              <div class="spotlight-card metric-tile">
+                <div class="metric-label">ORDER &amp; CHART ENGINE</div>
+                <div class="metric-value">6 Order Types</div>
+                <div class="metric-sub">Candles, line, area, SMA/EMA</div>
+              </div>
+              <div class="spotlight-card metric-tile">
+                <div class="metric-label">VERIFICATION</div>
+                <div class="metric-value">CI + E2E + CodeQL</div>
+                <div class="metric-sub">Vitest &amp; Playwright suites</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Interests Section -->
-    <section id="interests">
-        <div class="container">
-            <h2 class="section-title fade-in">Interests &amp; Hobbies</h2>
-            <div class="interests-grid">
-                <div class="interest-card fade-in">
-                    <div class="interest-icon">♟️</div>
-                    <h3>Chess</h3>
-                    <p>Learning strategies as a beginner</p>
-                </div>
-                
-                <div class="interest-card fade-in">
-                    <div class="interest-icon">🏆</div>
-                    <h3>Academic Olympiads</h3>
-                    <p>Preparing for science and math competitions</p>
-                </div>
-                
-                <div class="interest-card fade-in">
-                    <div class="interest-icon">🐧</div>
-                    <h3>Linux Exploration</h3>
-                    <p>Testing distributions and environments</p>
-                </div>
-                
-                <div class="interest-card fade-in">
-                    <div class="interest-icon">⚡</div>
-                    <h3>System Optimization</h3>
-                    <p>Fine-tuning performance</p>
-                </div>
-                
-                <div class="interest-card fade-in">
-                    <div class="interest-icon">🔢</div>
-                    <h3>Math Problem Solving</h3>
-                    <p>Solving olympiad-level questions</p>
-                </div>
+    <!-- ================================================================
+         SCREEN 3: Orbit Desktop & Systems Engineering Bento
+         ================================================================ -->
+    <section class="section" id="orbit-systems">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <span class="dot dot--cyan" aria-hidden="true"></span>
+              <span>Linux Desktop &amp; Systems Engineering</span>
             </div>
+            <h2 class="section-title">Orbit <span class="accent-cyan">Desktop</span> &amp; Tooling</h2>
+          </div>
+          <p class="section-subtitle">
+            From percentage-scaled EWW widgets to a calm, configurable Linux desktop surface with a local customization studio and recovery tooling.
+          </p>
         </div>
+
+        <div class="systems-bento">
+          <article class="spotlight-card bento-orbit reveal">
+            <div class="orbit-header">
+              <div>
+                <div class="project-badge-row" style="margin-bottom:0.6rem;">
+                  <span class="badge-signal badge-cyan">GPL-3.0 · Linux Wayland / X11</span>
+                  <span class="badge-signal">Python · EWW · GTK</span>
+                </div>
+                <h3 class="project-lead-title">Orbit Desktop</h3>
+                <p class="project-lead-desc" style="margin-top:0.4rem; max-width:58ch;">
+                  A calm, configurable EWW desktop surface and local customization studio for Linux. Generates runtime EWW configuration from validated JSON settings, integrates MPRIS/MPD media, Open-Meteo weather, disk/system monitors, and automatic backups.
+                </p>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <div class="segmented-toggle" role="group" aria-label="Orbit Desktop views">
+                  <button class="segmented-btn is-active" type="button" aria-pressed="true" data-orbit-view="studio">Orbit Studio</button>
+                  <button class="segmented-btn" type="button" aria-pressed="false" data-orbit-view="dashboard">Desktop Surface</button>
+                </div>
+                <button class="zoom-btn" id="orbit-zoom-btn" type="button" aria-label="Expand Orbit Desktop preview">Expand ⤢</button>
+              </div>
+            </div>
+
+            <div class="orbit-viewport" id="orbit-viewport">
+              <div class="media-loader" id="orbit-loader" aria-hidden="true">
+                <div class="spinner-ring"></div>
+              </div>
+              <img
+                id="orbit-preview-img"
+                src="assets/orbit/studio.png"
+                alt="Orbit Studio local browser configuration interface with curated themes and layout preview"
+                loading="lazy"
+              >
+            </div>
+
+            <p id="orbit-preview-caption" style="font-size:0.84rem; color:var(--ink-secondary);">
+              Orbit Studio: local browser UI with 6 curated themes, card controls, automatic backups, and diagnostics.
+            </p>
+
+            <div class="bento-footer-row">
+              <div class="tech-cluster">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Shell</span>
+                <span class="tech-pill">EWW</span>
+                <span class="tech-pill">GTK</span>
+                <span class="tech-pill">Wayland</span>
+                <span class="tech-pill">X11</span>
+              </div>
+              <a class="btn-primary" href="https://github.com/DragonPlayz-1/orbit-desktop" target="_blank" rel="noopener noreferrer">
+                <span>Explore Orbit Desktop</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <div class="bento-side-stack">
+            <article class="spotlight-card bento-side-card reveal" style="--reveal-delay: 80ms;">
+              <div>
+                <div class="project-badge-row" style="margin-bottom:0.7rem;">
+                  <span class="badge-signal">Foundation · Legacy Fork</span>
+                </div>
+                <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700;">Universal EWW Widgets</h3>
+                <p class="project-lead-desc" style="margin-top:0.5rem;">
+                  Forked from <code style="font-family:var(--font-mono); color:var(--ink-primary);">adi1090x/widgets</code> and rebuilt with percentage-based positioning so widgets scale across displays from 1366×768 to 4K without hardcoded pixels. Active work moved into Orbit Desktop.
+                </p>
+                <ul class="feature-list-clean" style="margin-top:0.85rem;">
+                  <li>Zero hardcoded pixel coordinates</li>
+                  <li>Open-Meteo weather without API keys</li>
+                  <li>Nord-inspired glassmorphism panels</li>
+                </ul>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.8rem;">
+                <div class="tech-cluster">
+                  <span class="tech-pill">EWW</span>
+                  <span class="tech-pill">SCSS</span>
+                  <span class="tech-pill">Bash</span>
+                </div>
+                <a class="btn-ghost" href="https://github.com/DragonPlayz-1/widgets" target="_blank" rel="noopener noreferrer" style="width:100%;">
+                  <span>View Legacy Repo</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="spotlight-card bento-side-card reveal" style="--reveal-delay: 140ms;">
+              <div>
+                <div class="project-badge-row" style="margin-bottom:0.7rem;">
+                  <span class="badge-signal badge-cyan">Workstation · Daily Driver</span>
+                </div>
+                <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700;">CachyOS &amp; Hyprland Setup</h3>
+                <p class="project-lead-desc" style="margin-top:0.5rem;">
+                  Custom Wayland tiling window manager workflow tuned for daily coding, desktop automation, and clean ergonomics.
+                </p>
+                <ul class="feature-list-clean" style="margin-top:0.85rem;">
+                  <li>Hyprland compositor &amp; custom keybindings</li>
+                  <li>GRUB / BTRFS filesystem management</li>
+                  <li>Bash &amp; Python workflow automation scripts</li>
+                </ul>
+              </div>
+              <div class="tech-cluster">
+                <span class="tech-pill">CachyOS</span>
+                <span class="tech-pill">Hyprland</span>
+                <span class="tech-pill">GRUB / BTRFS</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title fade-in">Get In Touch</h2>
-            <div class="contact-content glass-card fade-in">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        <span>Siliguri, West Bengal, India</span>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <svg fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                        <a href="https://github.com/DragonPlayz-1/widgets" target="_blank">github.com/DragonPlayz-1</a>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <svg fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                        </svg>
-                        <a href="https://www.linkedin.com/in/ishaan-gupta-dbs/?originalSubdomain=in" target="_blank">linkedin.com/in/ishaan-gupta-dbs</a>
-                    </div>
-                </div>
-                
-                <div class="social-links">
-                    <a href="https://github.com/DragonPlayz-1/widgets" target="_blank" class="social-link" title="GitHub">
-                        <svg fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/ishaan-gupta-dbs/?originalSubdomain=in" target="_blank" class="social-link" title="LinkedIn">
-                        <svg fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                        </svg>
-                    </a>
-                </div>
+    <!-- ================================================================
+         SCREEN 4: About & Interactive Tech Stack Matrix
+         ================================================================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Profile &amp; Capabilities</span>
             </div>
+            <h2 class="section-title">About <span class="accent">Ishaan</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Class 10 student balancing school academics and olympiad preparation with hands-on Linux customization and full-stack software development.
+          </p>
         </div>
+
+        <div class="about-layout">
+          <div class="spotlight-card about-profile reveal">
+            <div class="about-identity-header">
+              <div class="about-photo-thumb">
+                <img
+                  src="assets/ishaan.jpg"
+                  alt="Ishaan Gupta portrait"
+                  width="92"
+                  height="92"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://media.licdn.com/dms/image/v2/D5603AQHu0L47Tkb8TA/profile-displayphoto-scale_200_200/B56Zm4RMlKG0AY-/0/1759733142072?e=2147483647&v=beta&t=MyCaU0ceMDvCbCxg8KhTcHsHrksYJlX_cTBwHm8kxoI';"
+                >
+              </div>
+              <div>
+                <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; letter-spacing:-0.02em;">Ishaan Gupta</h3>
+                <p style="font-size:0.85rem; color:var(--ink-secondary); margin-top:0.2rem;">Student &amp; Open-Source Builder</p>
+              </div>
+            </div>
+
+            <div class="edu-card">
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-cyan);">EDUCATION</span>
+              <h3>Class 10 · Don Bosco School</h3>
+              <p>Linux Systems &amp; Full-Stack Engineering</p>
+            </div>
+
+            <p style="font-size:0.92rem; color:var(--ink-secondary); line-height:1.7;">
+              I enjoy digging beneath the surface of software: customizing CachyOS Linux and Hyprland, crafting configurable desktop surfaces in Python and EWW, and building clean, well-tested full-stack TypeScript web apps alongside olympiad math and science study.
+            </p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <a class="btn-ghost" href="https://www.linkedin.com/in/ishaan-gupta-dbs/?originalSubdomain=in" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn Profile</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn-ghost" href="https://github.com/DragonPlayz-1" target="_blank" rel="noopener noreferrer">
+                <span>GitHub (@DragonPlayz-1)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="spotlight-card stack-panel reveal" style="--reveal-delay: 80ms;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem;">
+              <div>
+                <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700;">Skills &amp; Technologies</h3>
+                <p style="font-size:0.84rem; color:var(--ink-secondary);">Filter by domain to inspect my daily tools and languages.</p>
+              </div>
+              <span id="stack-visible-count" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-cyan);">12 items</span>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter technologies">
+              <button class="filter-btn is-active" type="button" aria-pressed="true" data-stack-filter="all">All</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-stack-filter="systems">Systems &amp; Linux</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-stack-filter="fullstack">Full-Stack &amp; Web</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-stack-filter="tooling">Data &amp; Tooling</button>
+            </div>
+
+            <div class="stack-grid" id="stack-grid">
+              <div class="stack-node" data-category="systems">
+                <span class="stack-node-cat">OS · LINUX</span>
+                <span class="stack-node-name">CachyOS Linux</span>
+                <span class="stack-node-desc">Daily-driver Arch-based environment tuned for speed and clean package management.</span>
+              </div>
+              <div class="stack-node" data-category="systems">
+                <span class="stack-node-cat">COMPOSITOR</span>
+                <span class="stack-node-name">Hyprland</span>
+                <span class="stack-node-desc">Wayland tiling compositor with custom keybindings, workspace rules, and layouts.</span>
+              </div>
+              <div class="stack-node" data-category="systems">
+                <span class="stack-node-cat">WIDGETS</span>
+                <span class="stack-node-name">EWW &amp; GTK</span>
+                <span class="stack-node-desc">Declarative desktop widget surfaces, system monitors, and responsive scaling.</span>
+              </div>
+              <div class="stack-node" data-category="systems">
+                <span class="stack-node-cat">STORAGE &amp; CLI</span>
+                <span class="stack-node-name">Bash &amp; GRUB / BTRFS</span>
+                <span class="stack-node-desc">Shell automation scripts, bootloader setup, and filesystem management.</span>
+              </div>
+
+              <div class="stack-node" data-category="fullstack">
+                <span class="stack-node-cat">LANGUAGE</span>
+                <span class="stack-node-name">TypeScript</span>
+                <span class="stack-node-desc">Type-safe frontend and backend services powering Alpha Terminal.</span>
+              </div>
+              <div class="stack-node" data-category="fullstack">
+                <span class="stack-node-cat">FRAMEWORK</span>
+                <span class="stack-node-name">Next.js &amp; React</span>
+                <span class="stack-node-desc">Interactive multi-view web workspaces, charts, and responsive interfaces.</span>
+              </div>
+              <div class="stack-node" data-category="fullstack">
+                <span class="stack-node-cat">BACKEND &amp; TOOLING</span>
+                <span class="stack-node-name">Python</span>
+                <span class="stack-node-desc">Local customization studio servers, desktop bridges, and utility scripting.</span>
+              </div>
+              <div class="stack-node" data-category="fullstack">
+                <span class="stack-node-cat">UI &amp; GRAPHICS</span>
+                <span class="stack-node-name">JavaScript, SCSS &amp; WebGL</span>
+                <span class="stack-node-desc">Custom GLSL shaders, CSS architecture, and hardware-accelerated motion.</span>
+              </div>
+
+              <div class="stack-node" data-category="tooling">
+                <span class="stack-node-cat">DATABASE</span>
+                <span class="stack-node-name">PostgreSQL &amp; Prisma</span>
+                <span class="stack-node-desc">Transactional data models, order previews, and account snapshot persistence.</span>
+              </div>
+              <div class="stack-node" data-category="tooling">
+                <span class="stack-node-cat">TESTING</span>
+                <span class="stack-node-name">Playwright &amp; Vitest</span>
+                <span class="stack-node-desc">End-to-end browser flows, unit tests, and continuous integration checks.</span>
+              </div>
+              <div class="stack-node" data-category="tooling">
+                <span class="stack-node-cat">WORKFLOW</span>
+                <span class="stack-node-name">Git &amp; GitHub</span>
+                <span class="stack-node-desc">Branching workflows, CI actions, releases, and open-source maintenance.</span>
+              </div>
+              <div class="stack-node" data-category="tooling">
+                <span class="stack-node-cat">ENVIRONMENT</span>
+                <span class="stack-node-name">VS Code &amp; Terminal</span>
+                <span class="stack-node-desc">Fast keyboard-centric editing and terminal-driven debugging.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <script>
-(function() {
-    'use strict';
-    
-    let isTouchActive = false;
-    
-    // Detect actual touch usage
-    document.addEventListener('touchstart', function detectTouch() {
-        isTouchActive = true;
-        document.body.classList.add('is-touch');
-        const dot = document.querySelector('.cursor-dot');
-        if (dot) dot.remove();
-        document.removeEventListener('touchstart', detectTouch);
-    }, { passive: true });
-    
-    document.addEventListener('DOMContentLoaded', function() {
-        if (isTouchActive) return;
-        
-        const cursorDot = document.querySelector('.cursor-dot');
-        if (!cursorDot) return;
-        
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        let dotX = mouseX;
-        let dotY = mouseY;
-        
-        document.addEventListener('mousemove', (e) => {
-            if (isTouchActive) return;
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-        
-        function animate() {
-            if (isTouchActive) return;
-            
-            dotX += (mouseX - dotX) * 0.15;
-            dotY += (mouseY - dotY) * 0.15;
-            
-            cursorDot.style.left = dotX + 'px';
-            cursorDot.style.top = dotY + 'px';
-            
-            requestAnimationFrame(animate);
-        }
-        animate();
-    });
-})();
-    </script>
+    <!-- ================================================================
+         SCREEN 5: Interests & Interactive Terminal Workbench
+         ================================================================ -->
+    <section class="section" id="craft">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <span class="dot dot--cyan" aria-hidden="true"></span>
+              <span>Interests &amp; Interactive Shell</span>
+            </div>
+            <h2 class="section-title">Curiosity &amp; <span class="accent-cyan">Playground</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Outside codebases, I spend time sharpening analytical thinking through olympiad math and science, beginner chess strategy, and Linux tinkering.
+          </p>
+        </div>
 
-    <script>
+        <div class="craft-grid">
+          <div class="interests-list">
+            <article class="spotlight-card interest-tile reveal">
+              <span class="interest-tag">COMPETITIONS &amp; MATH</span>
+              <h3>Academic Olympiads</h3>
+              <p>Preparing for science and math olympiads with algebra, geometry, and combinatorics problem solving.</p>
+            </article>
 
-        // Mobile Navigation
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-        
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
-        
-        // Close menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
-        
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-        
-        document.querySelectorAll('.fade-in').forEach(element => {
-            observer.observe(element);
-        });
-        
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+            <article class="spotlight-card interest-tile reveal" style="--reveal-delay: 50ms;">
+              <span class="interest-tag">STRATEGY</span>
+              <h3>Chess</h3>
+              <p>Learning tactical patterns, opening fundamentals, and endgame calculation as a beginner.</p>
+            </article>
+
+            <article class="spotlight-card interest-tile reveal" style="--reveal-delay: 90ms;">
+              <span class="interest-tag">SYSTEMS</span>
+              <h3>Linux Exploration</h3>
+              <p>Testing distributions, Wayland compositors, and modular desktop surfaces.</p>
+            </article>
+
+            <article class="spotlight-card interest-tile reveal" style="--reveal-delay: 130ms;">
+              <span class="interest-tag">PERFORMANCE</span>
+              <h3>System Optimization</h3>
+              <p>Fine-tuning boot behavior, window rules, and responsive UI feedback loops.</p>
+            </article>
+          </div>
+
+          <div class="spotlight-card terminal-card reveal" style="--reveal-delay: 100ms;">
+            <div class="terminal-head">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title">ishaan@cachyos:~ · interactive shell</span>
+              <span class="tech-pill">zsh</span>
+            </div>
+
+            <div class="terminal-chips" aria-label="Quick terminal commands">
+              <button class="term-chip" type="button" data-term-cmd="whoami">whoami</button>
+              <button class="term-chip" type="button" data-term-cmd="neofetch">neofetch</button>
+              <button class="term-chip" type="button" data-term-cmd="projects">projects</button>
+              <button class="term-chip" type="button" data-term-cmd="stack">stack</button>
+              <button class="term-chip" type="button" data-term-cmd="socials">socials</button>
+              <button class="term-chip" type="button" data-term-cmd="clear">clear</button>
+            </div>
+
+            <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"><div>Welcome. Click any command chip above or type <span class="term-accent">help</span> below.</div><div class="term-cmd-line">ishaan@cachyos:~ $ whoami</div><div>Ishaan Gupta (@DragonPlayz-1)</div><div>Class 10 Student · Don Bosco School</div><div>Focus: Linux system administration, Wayland desktop tooling, and full-stack apps.</div></div>
+
+            <form class="terminal-input-row" onsubmit="return false;">
+              <label class="terminal-prompt" for="terminal-input">~ $</label>
+              <input
+                class="terminal-input"
+                id="terminal-input"
+                type="text"
+                placeholder="Type help, neofetch, projects, stack, socials..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Interactive terminal command input"
+              >
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 6: Statement Footer & Connect Hub
+         ================================================================ -->
+    <footer class="section" id="contact">
+      <div class="container">
+        <div class="spotlight-card statement-panel reveal">
+          <div>
+            <div class="section-kicker">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Get In Touch</span>
+            </div>
+            <h2 class="statement-headline">
+              Built from scratch. <span class="accent-cyan">Shared in the open.</span>
+            </h2>
+          </div>
+
+          <div class="connect-grid">
+            <div class="connect-card">
+              <div>
+                <span class="connect-type">PROFESSIONAL PROFILE</span>
+                <h3 class="connect-title">LinkedIn</h3>
+                <p class="connect-desc">Connect with me on LinkedIn for education, projects, and technical updates.</p>
+              </div>
+              <div class="connect-actions">
+                <a class="btn-primary" href="https://www.linkedin.com/in/ishaan-gupta-dbs/?originalSubdomain=in" target="_blank" rel="noopener noreferrer">
+                  <span>Open LinkedIn</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <button class="btn-ghost" type="button" data-copy-text="https://www.linkedin.com/in/ishaan-gupta-dbs/?originalSubdomain=in">Copy URL</button>
+              </div>
+            </div>
+
+            <div class="connect-card">
+              <div>
+                <span class="connect-type">OPEN SOURCE</span>
+                <h3 class="connect-title">GitHub</h3>
+                <p class="connect-desc">Explore Alpha Terminal, Orbit Desktop, and desktop customization repositories.</p>
+              </div>
+              <div class="connect-actions">
+                <a class="btn-primary" href="https://github.com/DragonPlayz-1" target="_blank" rel="noopener noreferrer">
+                  <span>@DragonPlayz-1</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <button class="btn-ghost" type="button" data-copy-text="https://github.com/DragonPlayz-1">Copy URL</button>
+              </div>
+            </div>
+
+            <div class="connect-card">
+              <div>
+                <span class="connect-type">ACADEMICS</span>
+                <h3 class="connect-title">Don Bosco School</h3>
+                <p class="connect-desc">Class 10 Student building open-source software, Linux workflows, and interactive web tools.</p>
+              </div>
+              <div class="connect-actions">
+                <span class="tech-pill">Class 10</span>
+                <span class="tech-pill">Open Source</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="colophon-bar">
+            <span>© 2026 Ishaan Gupta</span>
+            <span>@DragonPlayz-1 · Open Source</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette" aria-hidden="true">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="font-family:var(--font-mono); color:var(--accent-cyan); font-size:0.85rem;">&gt;</span>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to section or open GitHub / LinkedIn..." autocomplete="off">
+        <span class="cmd-kbd">ESC</span>
+      </div>
+      <ul class="cmd-list" id="cmd-list"></ul>
+    </div>
+  </div>
+
+  <!-- Screenshot Inspector Lightbox with Gallery Controls -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <span id="lightbox-title" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--ink-primary);">Preview</span>
+        <div class="lightbox-actions">
+          <button class="carousel-arrow" id="lightbox-prev" type="button" aria-label="Previous screenshot">←</button>
+          <button class="carousel-arrow" id="lightbox-next" type="button" aria-label="Next screenshot">→</button>
+          <button class="zoom-btn" id="lightbox-close" type="button">Close</button>
+        </div>
+      </div>
+      <div class="lightbox-body" id="lightbox-body">
+        <div class="media-loader" id="lightbox-loader" aria-hidden="true">
+          <div class="spinner-ring"></div>
+        </div>
+        <img id="lightbox-img" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Clipboard Toast -->
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

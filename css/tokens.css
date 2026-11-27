@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Design Tokens — Obsidian Precision Editorial
+   ========================================================================== */
+
+:root {
+  /* Core Obsidian Surfaces */
+  --bg-canvas: #08090d;
+  --bg-stage: #0b0d12;
+  --bg-surface: #101218;
+  --bg-surface-elevated: #161922;
+  --bg-surface-hover: #1b1f2a;
+  --bg-glass: rgba(14, 16, 22, 0.82);
+  --bg-glass-strong: rgba(10, 12, 17, 0.94);
+
+  /* Ink & Hierarchy */
+  --ink-primary: #f4f4f6;
+  --ink-secondary: #b4bac7;
+  --ink-muted: #8a91a2;
+  --ink-inverse: #08090d;
+
+  /* Precision Signal Accents (Court-Orange + Telemetry Cyan) */
+  --accent-orange: #ff5500;
+  --accent-orange-bright: #ff7029;
+  --accent-orange-soft: rgba(255, 85, 0, 0.14);
+  --accent-cyan: #22d3ee;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.12);
+  --accent-emerald: #10b981;
+
+  /* Hairline Borders & Dividers */
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-orange: rgba(255, 85, 0, 0.45);
+  --border-cyan: rgba(34, 211, 238, 0.38);
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Type Scale (scales smoothly from 320px to 2560px) */
+  --text-hero: clamp(2.15rem, 6vw, 5.35rem);
+  --text-h2: clamp(1.65rem, 3.5vw, 3.1rem);
+  --text-h3: clamp(1.2rem, 2vw, 1.65rem);
+  --text-lead: clamp(0.96rem, 1.3vw, 1.2rem);
+  --text-body: 0.95rem;
+  --text-sm: 0.85rem;
+  --text-xs: 0.75rem;
+
+  /* Uniform Spacing & Layout */
+  --container-max: 1360px;
+  --section-pad-y: clamp(3.5rem, 6vw, 5.5rem);
+  --section-pad-x: clamp(0.85rem, 3.2vw, 2.25rem);
+  --grid-gap: clamp(0.85rem, 1.8vw, 1.35rem);
+
+  /* Radii (Consistent System) */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* Motion & Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-med: 340ms;
+  --dur-slow: 700ms;
+
+  /* Z-Index Scale */
+  --z-shader: 0;
+  --z-grid: 1;
+  --z-content: 10;
+  --z-rail: 30;
+  --z-nav: 50;
+  --z-drawer: 70;
+  --z-modal: 90;
+  --z-cursor: 120;
+}
+
+@media (max-width: 380px) {
+  :root {
+    --section-pad-x: 0.75rem;
+    --section-pad-y: 3rem;
+    --grid-gap: 0.75rem;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --container-max: 1480px;
+    --section-pad-y: 6.25rem;
+  }
+}
